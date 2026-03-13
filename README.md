@@ -1,62 +1,32 @@
-# Dino Adventure
+# Dino Adventure - Utopik Konsol 1K Ozel
 
-Bu proje GitHub Pages ile paylaşım için hazırlanmıştır.
+Dino Adventure, Utopik Konsol kanalinin 1K abone ozel kutlamasi icin hazirlanan kisa ve eglenceli bir web platform oyunudur.
 
-## Dosya Yapısı
+Oyunda oyuncu sevimli bir dino karakterini kontrol ederek engelleri asar, coin toplar, dusmanlardan kacar ya da onlarla savasir ve bolum sonlarina ulasmaya calisir. Oyun; farkli atmosferlere sahip bolumler, boss karsilasmasi, gelistirilmis arayuz, gorsel efektler ve arcade tarzi hizli oynanis hissi uzerine kuruludur.
 
-```text
-index.html
-style.css
-script.js
-assets/
-  bgm.mp3
-  jump.wav.mp3
-  win.wav.mp3
-  hit.wav.mp3
-  sprites/
-    *.png
-```
+## Ozellikler
 
-## GitHub Pages'e Sorunsuz Yükleme (Önerilen)
+- 3 farkli bolum
+- Coin ve skor sistemi
+- Combo yapisi
+- Dusmanlar ve boss savasi
+- Gorsel efektler ve atmosfer gecisleri
+- Mobil uyumlu arayuz
+- GitHub Pages uzerinden oynanabilir web surumu
 
-1. Yeni bir repo oluşturun.
-2. Bu klasörün **tamamını** yükleyin (`index.html`, `style.css`, `script.js`, `assets/`).
-3. Repo ayarlarından `Pages` bölümünde:
-   - Source: `Deploy from a branch`
-   - Branch: `main` (veya kullandığınız branch)
-   - Folder: `/ (root)`
-4. Birkaç dakika sonra Pages linkini açın.
+## Kontroller
 
-## Sık Görülen Sorunlar
+- `A / D` veya `Sol / Sag Ok`: Hareket
+- `W`, `Yukari Ok` veya `Space`: Zipla
+- `F`: Tam ekran
+- Mobilde ekrandaki kontrol tuslari kullanilabilir
 
-- Oyun açılıyor ama bazı sprite/sesler yok:
-  - Genelde `assets` klasörü eksik veya dosya isimleri farklıdır.
-  - GitHub Pages **case-sensitive** olduğu için dosya adı birebir aynı olmalıdır.
-- Ses efekti var ama bgm yok:
-  - Tarayıcı otomatik oynatmayı engelleyebilir.
-  - Oyunda bir tuşa/butona bastıktan sonra bgm başlayacaktır.
+## Canli Oyna
 
-## Bu Sürümde Ek Güvence
+ https://sunny-f8.github.io/Dino-Adventure-Utop-k/
 
-`script.js` içinde asset fallback sistemi var:
+## Not
 
-- Ses dosyaları için şu yollar sırayla denenir:
-  - `assets/...`
-  - `./` (kök)
-- Sprite dosyaları için şu yollar sırayla denenir:
-  - `assets/sprites/...`
-  - `sprites/...`
-  - `assets/...`
-  - `./` (kök)
+Bu proje, Utopik Konsol topluluguna tesekkur amaciyla hazirlanmistir.
 
-Böylece dosyalar yanlış klasöre yüklense bile oyun mümkün olduğunca ayağa kalkar.
-
-Ek olarak asset self-test sayesinde eksik dosyalar konsolda net loglanır:
-
-- `[asset-fallback] ...` (alternatif yola geçti)
-- `[asset-missing] ...` (dosya bulunamadı)
-
-## Lokal Çalıştırma
-
-`index.html` dosyasını açmanız yeterli.
 
