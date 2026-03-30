@@ -836,11 +836,12 @@
     const inMenu = state.mode === 'menu';
     const inFinal = state.mode === 'won';
     const hideGameUi = inMenu || inFinal;
+    const compactTouchGameplay = isTouchDevice && !hideGameUi;
     document.body.classList.toggle('menu-open', inMenu);
     document.body.classList.toggle('final-open', inFinal);
     hudEl.classList.toggle('hidden', hideGameUi);
-    controlsEl.classList.toggle('hidden', hideGameUi);
-    statusEl.classList.toggle('hidden', hideGameUi);
+    controlsEl.classList.toggle('hidden', hideGameUi || compactTouchGameplay);
+    statusEl.classList.toggle('hidden', hideGameUi || compactTouchGameplay);
     menuOverlayEl.classList.toggle('hidden', !inMenu);
     finalOverlayEl.classList.toggle('hidden', state.mode !== 'won');
     if (state.mode === 'won') {

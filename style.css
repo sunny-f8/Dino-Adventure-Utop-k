@@ -25,6 +25,10 @@ body {
   overflow-x: hidden;
 }
 
+body {
+  overscroll-behavior-y: contain;
+}
+
 #gameShell {
   max-width: 1040px;
   margin: 0 auto;
@@ -223,19 +227,57 @@ button:active {
   grid-template-columns: repeat(4, minmax(0, 74px));
   justify-content: center;
   gap: 8px;
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 86px;
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(calc(100vw - 20px), 360px);
+  padding: 10px;
+  border-radius: 18px;
+  border: 1px solid rgba(123, 168, 196, 0.32);
+  background: linear-gradient(180deg, rgba(8, 21, 33, 0.82), rgba(7, 18, 28, 0.92));
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
   z-index: 18;
   pointer-events: none;
 }
 
 #touchPad button {
-  min-height: 52px;
+  min-height: 58px;
   pointer-events: auto;
+  display: grid;
+  place-items: center;
+  gap: 3px;
+  padding: 8px 6px 9px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   font-size: 22px;
   font-weight: 900;
+  border-radius: 14px;
+}
+
+.touch-icon,
+.touch-text {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-icon {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.touch-text {
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #d9edf8;
+  opacity: 0.92;
 }
 
 .overlay {
@@ -745,9 +787,36 @@ button:active {
   #touchPad {
     display: grid;
   }
+
+  body.touch-device #gameShell {
+    padding-bottom: calc(126px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 @media (max-width: 680px) {
+  body.touch-device #hud {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  body.touch-device .hud-card {
+    grid-template-columns: 11px auto;
+    justify-content: space-between;
+    padding: 7px 8px;
+    font-size: 11px;
+    min-height: 34px;
+  }
+
+  body.touch-device .hud-label {
+    display: none;
+  }
+
+  body.touch-device #muteBtn {
+    justify-self: end;
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+
   #gameShell {
     padding: 12px 10px 18px;
     gap: 10px;
@@ -784,19 +853,85 @@ button:active {
     gap: 10px;
   }
 
+  #status {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
   .final-stat strong {
     font-size: 28px;
   }
 
   #touchPad {
-    grid-template-columns: repeat(4, minmax(0, 64px));
-    gap: 8px;
-    bottom: 72px;
+    width: min(calc(100vw - 16px), 340px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    padding: 9px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   }
 
   #touchPad button {
-    min-height: 48px;
-    font-size: 19px;
+    min-height: 54px;
+  }
+
+  .touch-icon {
+    font-size: 18px;
+  }
+
+  .touch-text {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  #gameShell {
+    padding: 10px 8px 16px;
+    gap: 8px;
+  }
+
+  #hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  body.touch-device #hud {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hud-card {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+
+  #muteBtn {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+
+  #status {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+
+  #touchPad {
+    width: calc(100vw - 12px);
+    gap: 6px;
+    padding: 8px;
+  }
+
+  #touchPad button {
+    min-height: 50px;
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 680px) and (orientation: portrait) {
+  body.touch-device #gameShell {
+    padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.touch-device #gameCanvas {
+    border-radius: 12px;
   }
 }
 

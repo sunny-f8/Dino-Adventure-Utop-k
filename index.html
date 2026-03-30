@@ -110,10 +110,22 @@
       <p id="status">Hareket: A/D veya Ok tuslari, ates: Space, zipla: W/Ok Yukari</p>
 
       <section id="touchPad" aria-label="Mobil kontroller">
-        <button id="leftBtn" type="button">←</button>
-        <button id="fireBtn" type="button">🔥</button>
-        <button id="jumpBtn" type="button">⤒</button>
-        <button id="rightBtn" type="button">→</button>
+        <button id="leftBtn" type="button" aria-label="Sola git">
+          <span class="touch-icon" aria-hidden="true">←</span>
+          <span class="touch-text">Sol</span>
+        </button>
+        <button id="fireBtn" type="button" aria-label="Ates et">
+          <span class="touch-icon" aria-hidden="true">✦</span>
+          <span class="touch-text">Ates</span>
+        </button>
+        <button id="jumpBtn" type="button" aria-label="Zipla">
+          <span class="touch-icon" aria-hidden="true">⤒</span>
+          <span class="touch-text">Zipla</span>
+        </button>
+        <button id="rightBtn" type="button" aria-label="Saga git">
+          <span class="touch-icon" aria-hidden="true">→</span>
+          <span class="touch-text">Sag</span>
+        </button>
       </section>
     </main>
 

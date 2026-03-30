@@ -310,3 +310,11 @@ TODO
 
 TODO
 - Optional next work is now mostly fine-tuning: tiny creature alignment tweaks, UI copy polish, or one more boss-defeat-specific automated scenario.
+
+2026-03-30 mobile touch polish
+- Reworked the mobile touch pad into a fixed bottom control dock with safe-area padding and stronger spacing for narrow screens.
+- Updated touch buttons to use icon+label markup and disabled text selection/callout behavior to stop accidental character selection while pressing.
+- Tightened small-screen HUD, status, and shell spacing so the canvas has more usable room on mobile.
+- No script logic changes in this pass; focused on HTML/CSS interaction polish.
+
+- Added a final mobile gameplay pass: desktop control/status rows now auto-hide on touch devices during active play, and the HUD collapses into a denser four-column mobile layout on narrow screens.
