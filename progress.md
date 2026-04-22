@@ -318,3 +318,13 @@ TODO
 - No script logic changes in this pass; focused on HTML/CSS interaction polish.
 
 - Added a final mobile gameplay pass: desktop control/status rows now auto-hide on touch devices during active play, and the HUD collapses into a denser four-column mobile layout on narrow screens.
+
+2026-04-22 visual polish pass
+- Added a lightweight final art pass focused on atmosphere and readability rather than mechanics.
+- Upgraded the custom dino draw with subtle body highlights, stripe detail, and a clearer snout/face read.
+- Enriched the world presentation with daytime birds + haze, nighttime fireflies, cave crystal clusters, and a denser ground-decoration pass.
+- No gameplay logic was changed in this pass; the goal was a more polished release-ready visual feel.
+
+- Added a stronger creature art pass: the dino now has extra forearm/facial detail, ground enemies read more like designed creatures, and the boss gained shoulder mass, plates, and fang detail for a more premium silhouette.
+- Added a dedicated premium hero pass: the dino now has a stronger head silhouette, crest plates, blink behavior, more layered chest/neck shapes, and cleaner hero-style face readability.
+- Finished the release art pass by aligning enemy/boss palette treatment with the upgraded hero, so the whole cast now sits in a more cohesive visual world.
